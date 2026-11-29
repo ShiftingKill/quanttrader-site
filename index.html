@@ -59,12 +59,25 @@
   <header>
     <h1>Quant<span>Trader</span></h1>
     <p class="lead">An MNQ futures research and execution stack for NinjaTrader 8. Every signal is traded many ways in the shadows, every tick is logged, and no setting changes until it has proven itself on days it never saw.</p>
+    <p class="lead"><b>The result so far:</b> a year of tick data says the signals have no edge at scalping size. The stack said no before real money did. <a href="#found">What we found</a>.</p>
   </header>
 
   <div class="hero">
     <img src="img/chart_1m.webp?v=a2aeffd1" alt="MNQ 1-minute chart with signal markers, VWAP bands, VWAP magnet shorts, order-flow volume profile and the VWAP/POC minefield drawn behind the candles" width="1900" height="1435">
     <p class="cap">The 1-minute MNQ chart during a session: signals, VWAP bands and magnet shots, the order-flow profile on the right, and the VWAP / POC "minefield" shaded behind the candles.</p>
   </div>
+
+  <section id="found">
+    <h2>What we found</h2>
+    <p class="sub">This was built to find an edge in MNQ scalping. Tested on a full year of ticks, with the newest 40% of days held back and never used for choosing, the answer is that there isn't one here. That is the result, and it is worth publishing.</p>
+    <div class="steps">
+      <div class="step"><div class="n">THE DATA</div><h3>236 sessions, 800 million ticks</h3><p>December 2025 to November 2026, MNQ and ES, every trade with its bid and ask, rebuilt into the same days the live scripts log.</p></div>
+      <div class="step"><div class="n">THE SIGNALS</div><h3>A coin flip before costs</h3><p>Six setups, up to 1,900 trades each: about 0 ticks a trade before costs, 3 to 6 ticks lost after. Both halves of the year agree.</p></div>
+      <div class="step"><div class="n">OTHER RULES</div><h3>32,580 variants, none held</h3><p>Opening-range breakouts, momentum, VWAP fades, candlestick and Renko patterns, with and without ES agreeing. The best scored 2.2 where luck alone reaches 4.6.</p></div>
+      <div class="step"><div class="n">THE ONE SURVIVOR</div><h3>Good, then gone</h3><p>One setup made 21 to 62 ticks a trade on the research days under wide stops. On 94 unseen sessions all seven versions of it lost.</p></div>
+    </div>
+    <p class="cap">Why scalping failed here: a 20-tick stop with a 40-tick target needs to win 40% of the time once costs of about 3.7 ticks are paid, and the signals win 32%, which is what chance gives. This year a 5-minute bar moves about 210 ticks, so a 20-tick stop is inside ordinary movement. Wider stops only made the losses larger. The held-back days are what caught the one result that looked real.</p>
+  </section>
 
   <section>
     <h2>How it fits together</h2>
@@ -108,7 +121,7 @@
         </ul>
       </div>
     </div>
-    <p class="cap">Each line is one shadow model's running total across the same signals. These are early days, so most lines still slope down: the point is to find out which ones stop doing that.</p>
+    <p class="cap">Each line is one shadow model's running total across the same signals. Most lines slope down. A year of history later, none of them stopped doing that.</p>
   </section>
 
   <section>
