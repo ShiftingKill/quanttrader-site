@@ -59,7 +59,7 @@
   <header>
     <h1>Quant<span>Trader</span></h1>
     <p class="lead">An MNQ futures research and execution stack for NinjaTrader 8. Every signal is traded many ways in the shadows, every tick is logged, and no setting changes until it has proven itself on days it never saw.</p>
-    <p class="lead"><b>The result so far:</b> a year of tick data says the signals have no edge at scalping size. The stack said no before real money did. <a href="#found">What we found</a>.</p>
+    <p class="lead"><b>The result so far:</b> a year of tick data says the signals have no edge at scalping size. The stack said no before real money did. <a href="#found">What we found</a>. Phase 2 asks a different question: <a href="#phase2">can a person reading the chart do what the rules could not?</a></p>
   </header>
 
   <div class="hero">
@@ -77,6 +77,26 @@
       <div class="step"><div class="n">THE ONE SURVIVOR</div><h3>Good, then gone</h3><p>One setup made 21 to 62 ticks a trade on the research days under wide stops. On 94 unseen sessions all seven versions of it lost.</p></div>
     </div>
     <p class="cap">Why scalping failed here: a 20-tick stop with a 40-tick target needs to win 40% of the time once costs of about 3.7 ticks are paid, and the signals win 32%, which is what chance gives. This year a 5-minute bar moves about 210 ticks, so a 20-tick stop is inside ordinary movement. Wider stops only made the losses larger. The held-back days are what caught the one result that looked real.</p>
+  </section>
+
+  <section id="phase2">
+    <h2>Phase 2: reading the chart, scored by the fills</h2>
+    <p class="sub">Phase 1 ended with a clear no for mechanical rules. Phase 2 drops the auto-entry strategy and the minute charts, and puts one question to the test instead: can a trader's own selection add what the marks alone do not? The tools changed to suit that. The measuring did not.</p>
+    <div class="hero">
+      <img src="img/phase2_layout.webp?v=a7268017" alt="Phase 2 workspace: a Tide chart and a Wave chart on the left built from larger price bars, and the entry chart on the right with swing orbs, supply and demand zones, a volume profile, time bands, a speed gauge and a delta panel" width="1900" height="953">
+      <p class="cap">The phase 2 workspace. Tide and Wave are the same price-driven bars at larger sizes; the entry chart on the right carries the detail. Hand labels are the trader's own.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">THE CHART</div><h3>Price bars, not minutes</h3><p>Fixed-height bars with overlapping bodies, so a trend prints as a staircase. On them: confirmed swings, supply and demand zones, coils, harmonic labels, slope guides, a delta panel, a speed gauge and clock bands for scheduled order flow.</p></div>
+      <div class="step"><div class="n">TESTED FIRST</div><h3>21,296 marks, all lose as rules</h3><p>Every mark on that chart was replayed over the same year of ticks. Zone returns, coil breaks and all five harmonic patterns lose 3 to 5 ticks a trade at a bracket. Waiting for a better price barely changes it.</p></div>
+      <div class="step"><div class="n">WHY IT LOOKS RIGHT</div><h3>Swings are drawn in hindsight</h3><p>An orb appears only after price has turned 40 ticks. Catching every swing perfectly would be 53,845 ticks a session. Trading each one when its orb actually appears loses 4.5 ticks a leg and wins on 9 sessions of 236.</p></div>
+      <div class="step"><div class="n">THE OPEN QUESTION</div><h3>Does selection add anything?</h3><p>Each trade taken is logged from its fill with what the chart showed at entry: zone, guides, tide and wave, VWAP, speed, clock. The panel then splits results by those readings. No results yet; they will be reported either way.</p></div>
+    </div>
+    <div class="hero">
+      <img src="img/phase2_entry.webp?v=a1ce4dd8" alt="The entry chart at the cash open: overlapping price bars with red and green swing orbs, red supply and green demand zones, numbered coil marks, harmonic labels, the VWAP zone, blue and magenta time bands, tide and wave lights, a speed gauge reading valid speed, and a delta panel below" width="1600" height="1288">
+      <p class="cap">The entry chart through a cash open. Red and green orbs mark confirmed swings, boxes mark where large moves began, numbered marks are tight clusters after a run, and the shaded bands are scheduled clock times.</p>
+    </div>
+    <p class="note">Simulation only. Nothing in phase 2 is a claim of profit: the year of ticks says the marks carry no edge of their own, so any result will come from the trader's choices, and a few hundred logged trades are needed before luck and skill can be told apart.</p>
   </section>
 
   <section>
