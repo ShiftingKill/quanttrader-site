@@ -46,6 +46,17 @@
   .flow b { color:var(--accent); font-weight:600; }
   .flow i { color:var(--hot); font-style:normal; }
   .note { border-left:3px solid var(--hot); padding:4px 0 4px 14px; color:var(--dim); margin:22px 0 0; }
+  .res { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14.5px; }
+  .res th, .res td { text-align:left; vertical-align:top; padding:11px 14px; border-top:1px solid var(--line); }
+  .res thead th { border-top:0; font:600 13px Consolas, monospace; color:var(--accent); }
+  .res td:first-child { color:#fff; font-weight:600; }
+  .res td.num { font-family:Consolas, monospace; white-space:nowrap; color:#cfd3da; }
+  .res td.dim { color:var(--dim); }
+  .res tr.ph td { background:#14161a; color:var(--dim); font:600 13px Consolas, monospace; letter-spacing:.3px; }
+  .tablewrap { overflow-x:auto; }
+  .tag { display:inline-block; font:600 12px Consolas, monospace; padding:2px 8px; border-radius:20px; border:1px solid var(--line); color:var(--dim); white-space:nowrap; }
+  .tag.no { color:#ff6b6b; border-color:#5a2a2a; }
+  .tag.watch { color:#ffd166; border-color:#5a4a1f; }
   footer { border-top:1px solid var(--line); padding:22px 0 40px; color:var(--dim); font-size:14px; }
   @media (max-width:760px) {
     h1 { font-size:34px; }
@@ -59,13 +70,41 @@
   <header>
     <h1>Quant<span>Trader</span></h1>
     <p class="lead">An MNQ futures research and execution stack for NinjaTrader 8. Every signal is traded many ways in the shadows, every tick is logged, and no setting changes until it has proven itself on days it never saw.</p>
-    <p class="lead"><b>The result so far:</b> a year of tick data says the signals have no edge at scalping size. The stack said no before real money did. <a href="#found">What we found</a>. The full chart-reading routine, replayed gate by gate on 3.7 million marks, loses the same 4 to 5 ticks a trade. Phase 2 asks a different question: <a href="#phase2">can a person reading the chart do what the rules could not?</a></p>
+    <p class="lead"><b>The result so far:</b> a year of tick data says the signals have no edge at scalping size. The stack said no before real money did. <a href="#results">Results by phase</a>. <a href="#found">What we found</a>. The full chart-reading routine, replayed gate by gate on 3.7 million marks, loses the same 4 to 5 ticks a trade. Phase 2 asks a different question: <a href="#phase2">can a person reading the chart do what the rules could not?</a></p>
   </header>
 
   <div class="hero">
     <img src="img/chart_1m.webp?v=a2aeffd1" alt="MNQ 1-minute chart with signal markers, VWAP bands, VWAP magnet shorts, order-flow volume profile and the VWAP/POC minefield drawn behind the candles" width="1900" height="1435">
     <p class="cap">The 1-minute MNQ chart during a session: signals, VWAP bands and magnet shots, the order-flow profile on the right, and the VWAP / POC "minefield" shaded behind the candles.</p>
   </div>
+
+  <section id="results">
+    <h2>Results so far, by phase</h2>
+    <p class="sub">Every number is ticks a trade after costs, on MNQ, in simulation. Where two numbers are given, the first is from the research days and the second from the days held back and never used for choosing. A score has to beat the luck bar to count, because the best of thousands of tries always looks good.</p>
+    <div class="tablewrap">
+    <table class="res">
+      <thead><tr><th>WHAT WAS TESTED</th><th>SIZE</th><th>RESULT</th><th>VERDICT</th></tr></thead>
+      <tbody>
+        <tr class="ph"><td colspan="4">PHASE 1 &middot; MECHANICAL RULES &middot; 236 SESSIONS, DEC 2025 TO NOV 2026 &middot; CLOSED</td></tr>
+        <tr><td>The six signal setups</td><td class="dim">up to 1,900 trades each</td><td class="num">about 0 before costs, &minus;3 to &minus;6 after</td><td><span class="tag no">NO EDGE</span></td></tr>
+        <tr><td>Other rules: breakouts, momentum, VWAP fades, candles, Renko shapes</td><td class="dim">32,580 variants</td><td class="num">best score 2.2, luck bar 4.6</td><td><span class="tag no">NO EDGE</span></td></tr>
+        <tr><td>VWAP constructions</td><td class="dim">113,220 variants</td><td class="num">average &minus;4.5, none over luck bar 4.4</td><td><span class="tag no">NO EDGE</span></td></tr>
+        <tr><td>The one survivor, a reversal short with wide stops</td><td class="dim">142 research, 94 held-back sessions</td><td class="num">positive on research, all 7 versions lost held back</td><td><span class="tag no">FAILED</span></td></tr>
+        <tr class="ph"><td colspan="4">PHASE 2 &middot; READING THE CHART &middot; STARTED 30 NOVEMBER &middot; OPEN</td></tr>
+        <tr><td>Every mark on the price-bar chart, taken as a rule</td><td class="dim">21,296 marks</td><td class="num">&minus;3 to &minus;5</td><td><span class="tag no">NO EDGE</span></td></tr>
+        <tr><td>Every order-flow mark, 20-tick target and 40-tick stop</td><td class="dim">3.7 million marks</td><td class="num">&minus;4.7 | &minus;4.8</td><td><span class="tag no">NO EDGE</span></td></tr>
+        <tr><td>The full routine: right direction, filter agrees, valid speed</td><td class="dim">same marks, three gates</td><td class="num">&minus;4.7 | &minus;3.8</td><td><span class="tag no">NO CHANGE</span></td></tr>
+        <tr><td>The absorption mark by its power number</td><td class="dim">7,140 marks</td><td class="num">&minus;3 to &minus;4.5; 20 and over too rare to judge</td><td><span class="tag no">NO EDGE</span></td></tr>
+        <tr><td>Sleeve search: mark by side, gate, time of day and exit</td><td class="dim">2,665 combinations</td><td class="num">none over luck bar 4.0</td><td><span class="tag no">NONE PROVEN</span></td></tr>
+        <tr><td>Best sleeve from that search: one mark, long only, late session</td><td class="dim">150 | 63 trades</td><td class="num">+11.2 | +18.5, scores 1.7 | 1.9</td><td><span class="tag watch">ON PAPER</span></td></tr>
+        <tr><td>The same sleeve without the mark: any late long on the favorable side</td><td class="dim">8,925 | 4,920 trades</td><td class="num">&minus;5.9 | &minus;6.6</td><td class="dim">so it is not just the market drifting up</td></tr>
+        <tr><td>That sleeve on sessions after the study</td><td class="dim">3 sessions, 3 trades</td><td class="num">&minus;43, +78, &minus;43: &minus;2.7 a trade</td><td><span class="tag watch">TOO FEW</span></td></tr>
+        <tr><td>The trader's own picks, logged from the fill</td><td class="dim">18 trades, 1 and 2 December</td><td class="num">half won, &minus;2.9 a trade</td><td><span class="tag watch">TOO FEW</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cap">Updated 2 December 2026. The picks are scored against random entries in the same direction, held the same time, within half an hour either side. That test starts at 20 trades and means little before about 50. Eighteen trades say nothing yet, in either direction.</p>
+  </section>
 
   <section id="found">
     <h2>What we found</h2>
@@ -83,8 +122,24 @@
     <h2>Phase 2: reading the chart, scored by the fills</h2>
     <p class="sub">Phase 1 ended with a clear no for mechanical rules. Phase 2 drops the auto-entry strategy and the minute charts, and puts one question to the test instead: can a trader's own selection add what the marks alone do not? The tools changed to suit that. The measuring did not.</p>
     <div class="hero">
-      <img src="img/phase2_quad.webp?v=aa018a4c" alt="Twenty charts on one 4K screen: four index futures, each read left to right from two range-bar charts and a tall MACΛ filter chart down to two small entry charts with a green and red volume profile, VWAP, order-flow marks and a speed check. Overnight, most entry charts are crossed out as too slow" width="1900" height="1054">
-      <p class="cap">The workspace as it runs, overnight on 1 December: four index futures on one 4K screen, five charts each, read left to right from the big picture down to the entry charts. The tall blue chart is the MACΛ filter, with the NSRD meter (Nasdaq, S&amp;P, Russell, Dow) at the top. On the entry charts: a volume profile split into bought and sold, the session VWAP with its bands, order-flow crosses read from the tape, confluence dots, harmonic patterns, and a speed check that crosses the chart out when the market is too slow or too fast to trade, which is most of the night. Account fields covered.</p>
+      <img src="img/phase2_pro.webp?v=f0b5476c" alt="The whole workspace in one capture: twenty charts for four index futures on a 4K screen, and beside them three MNQ candle charts at 1, 5 and 15 minutes on a 1080p screen" width="2400" height="951">
+      <p class="cap">The whole workspace, the evening of 2 December, as one stitched capture of 23 charts. The 4K screen carries the twenty-chart quad. The 1080p screen beside it carries the classic MNQ candle charts at 1, 5 and 15 minutes, with the order-flow profile, the favorable-side label and a bias box for each timeframe.</p>
+    </div>
+    <div class="hero">
+      <img src="img/phase2_quad.webp?v=8d665e6c" alt="Twenty charts on one 4K screen: four index futures, each read left to right from the Tide and Wave charts and a tall MACΛ filter chart down to the Ripple B and Ripple A entry charts with a green and red volume profile, VWAP, order-flow marks and a speed check. In the evening, seven of the eight entry charts are crossed out as too slow" width="1900" height="1130">
+      <p class="cap">The quad on its own: four index futures, five charts each, read left to right from the big picture down to the entry charts. Tide and Wave show the trend with its channel. The tall blue chart is the MACΛ filter, with the NSRD meter (Nasdaq, S&amp;P, Russell, Dow) at the top. Ripple B and Ripple A are the entry charts: a volume profile split into bought and sold, the session VWAP, order-flow marks with their power numbers, and a speed check. That evening seven of the eight entry charts were crossed out DO NOT TRADE as too slow. Sitting out is most of the job.</p>
+    </div>
+    <div class="row" style="margin:0 0 26px">
+      <div class="pic"><img src="img/phase2_nq.webp?v=90b21b47" alt="The five Nasdaq charts: Tide and Wave on the left, the MACΛ filter in the middle reading MACΛ NO FIDDLE with the NSRD meter neutral, and Ripple B and Ripple A on the right, Ripple A showing longs favorable and great speed" width="1600" height="952"></div>
+      <div>
+        <h2>One market, left to right</h2>
+        <ul>
+          <li><b>Tide and Wave:</b> where the larger move is going, with its channel drawn.</li>
+          <li><b>MACΛ Filter:</b> buy side, sell side or NO FIDDLE. Here it says NO FIDDLE, and the NSRD meter above it reads neutral.</li>
+          <li><b>Ripple B, then Ripple A:</b> the entry charts. The corner labels give the favorable side of the day's open and the speed.</li>
+          <li><b>The only chart not crossed out</b> that evening was this Ripple A: longs favorable, great speed. With the filter on NO FIDDLE the routine still says wait.</li>
+        </ul>
+      </div>
     </div>
     <div class="steps">
       <div class="step"><div class="n">SINCE THE LAST UPDATE</div><h3>The tape joins the chart</h3><p>Every trade is classed as bought or sold. Bursts of volume become crosses, one-sided volume at the edge of a range gets a power number, and absorbed selling or buying that flips is marked too. The thresholds set themselves from each market's own recent volume. Each mark is logged as a paper trade, like everything else.</p></div>      <div class="step"><div class="n">KNOW WHEN NOT TO</div><h3>A speed check that says stop</h3><p>Bars per minute against a set range. Too slow or too fast and the chart is crossed out. The rule is simple on purpose: sitting out is a decision too.</p></div>
